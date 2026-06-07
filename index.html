@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VARA – Legal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c0f;
+      --surface: #111418;
+      --border: #1e2530;
+      --accent: #00ffe0;
+      --accent-dim: rgba(0,255,224,0.08);
+      --text: #c8d4e0;
+      --text-dim: #5a6a7a;
+      --heading: #e8f0f8;
+      --mono: 'Share Tech Mono', monospace;
+      --body: 'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-weight: 300;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* subtle grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,224,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,224,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 56px;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(28px, 5vw, 42px);
+      color: var(--heading);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* nav pills */
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 6px 14px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--accent-dim);
+    }
+
+    /* sections */
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--heading);
+      font-weight: 400;
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--heading);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 28px 0 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .highlight {
+      background: var(--accent-dim);
+      border-left: 2px solid var(--accent);
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    ul {
+      list-style: none;
+      margin: 12px 0 20px;
+    }
+
+    ul li {
+      padding: 4px 0 4px 20px;
+      position: relative;
+      color: var(--text);
+    }
+
+    ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 40px 16px 80px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">// Legal Documentation</div>
+    <h1>VARA <span>Assistant</span></h1>
+    <div class="meta">EFFECTIVE DATE: JUNE 2026 &nbsp;·&nbsp; SOLE PROPRIETOR OPERATION</div>
+  </header>
+
+  <nav>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms &amp; Conditions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- PRIVACY POLICY -->
+  <section id="privacy">
+    <div class="section-label">// Document 01</div>
+    <h2>Privacy Policy</h2>
+
+    <p>This Privacy Policy describes how VARA Assistant ("VARA," "we," "us," or "our"), operated as a sole proprietorship, collects, uses, and protects information in connection with its AI assistant services, including SMS/MMS and voice communications.</p>
+
+    <h3>Information We Collect</h3>
+    <p>We may collect the following types of information from users who opt in to VARA's communication services:</p>
+    <ul>
+      <li>Mobile phone number provided at the time of opt-in</li>
+      <li>Message content and interaction history for system functionality</li>
+      <li>Device and usage data for service improvement</li>
+    </ul>
+
+    <h3>How We Use Your Information</h3>
+    <p>Collected information is used solely to provide and improve VARA's AI assistant services, including:</p>
+    <ul>
+      <li>Delivering SMS/MMS notifications and alerts you have opted in to receive</li>
+      <li>Facilitating voice-based AI assistant interactions</li>
+      <li>System status updates, reminders, and AI agent confirmations</li>
+      <li>Internal development and testing of the VARA platform</li>
+    </ul>
+
+    <div class="highlight">
+      MOBILE NUMBERS WILL NOT BE SHARED, SOLD, OR DISCLOSED TO THIRD PARTIES FOR MARKETING OR ANY OTHER PURPOSE.
+    </div>
+
+    <h3>Message Frequency</h3>
+    <div class="card">
+      <p>Message frequency varies based on system events, alerts, and user-initiated interactions. You may receive messages at any time in response to triggered events or scheduled notifications. Message and data rates may apply.</p>
+    </div>
+
+    <h3>Opt-Out</h3>
+    <p>You may opt out of receiving SMS/MMS messages at any time by replying <strong>STOP</strong> to any message. After opting out, you will receive a single confirmation message and no further communications will be sent. To opt back in, reply <strong>START</strong>.</p>
+
+    <h3>Data Retention</h3>
+    <p>Interaction data is retained only as long as necessary to provide the service or as required by applicable law. You may request deletion of your data at any time by contacting us directly.</p>
+
+    <h3>Security</h3>
+    <p>We implement reasonable technical and organizational measures to protect your information from unauthorized access, disclosure, or misuse.</p>
+
+    <h3>Children's Privacy</h3>
+    <p>VARA's services are not directed at individuals under the age of 18. We do not knowingly collect information from minors.</p>
+
+    <h3>Changes to This Policy</h3>
+    <p>We may update this Privacy Policy from time to time. Continued use of the service after changes constitutes acceptance of the revised policy. The effective date at the top of this page will reflect the most recent update.</p>
+  </section>
+
+  <!-- TERMS & CONDITIONS -->
+  <section id="terms">
+    <div class="section-label">// Document 02</div>
+    <h2>Terms &amp; Conditions</h2>
+
+    <p>These Terms and Conditions ("Terms") govern your use of VARA Assistant's SMS/MMS and voice communication services. By opting in to receive communications from VARA, you agree to these Terms.</p>
+
+    <h3>Service Description</h3>
+    <p>VARA Assistant is an AI-powered personal assistant system operated by a sole proprietor. The service delivers automated and AI-generated notifications, alerts, status updates, and conversational responses via SMS/MMS and voice channels to opted-in users.</p>
+
+    <h3>Opt-In Consent</h3>
+    <p>By providing your mobile phone number and consenting to receive communications, you expressly agree to receive SMS/MMS messages and voice communications from VARA Assistant. Consent is not a condition of any purchase or service.</p>
+
+    <div class="highlight">
+      MESSAGE AND DATA RATES MAY APPLY. CONTACT YOUR WIRELESS CARRIER FOR DETAILS.
+    </div>
+
+    <h3>Opt-Out Instructions</h3>
+    <div class="card">
+      <ul>
+        <li>Reply <strong>STOP</strong> to any SMS/MMS to unsubscribe immediately</li>
+        <li>Reply <strong>HELP</strong> to any SMS/MMS for assistance</li>
+        <li>Reply <strong>START</strong> to re-subscribe after opting out</li>
+      </ul>
+    </div>
+
+    <h3>Acceptable Use</h3>
+    <p>You agree not to use VARA's services for any unlawful purpose or in any way that could harm, disable, or impair the service. You are responsible for maintaining the confidentiality of any credentials used to access the service.</p>
+
+    <h3>Disclaimer of Warranties</h3>
+    <p>VARA Assistant is provided "as is" without warranty of any kind, express or implied. We do not guarantee that the service will be uninterrupted, error-free, or that AI-generated content will be accurate in all circumstances.</p>
+
+    <h3>Limitation of Liability</h3>
+    <p>To the maximum extent permitted by applicable law, VARA Assistant and its sole proprietor shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the service.</p>
+
+    <h3>Governing Law</h3>
+    <p>These Terms are governed by the laws of the State of Ohio, without regard to its conflict of law provisions.</p>
+
+    <h3>Modifications</h3>
+    <p>We reserve the right to modify these Terms at any time. Continued use of the service following any changes constitutes your acceptance of the revised Terms.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">// Contact</div>
+    <h2>Contact</h2>
+    <p>For questions regarding this Privacy Policy, Terms and Conditions, or to request data deletion, please contact:</p>
+    <div class="card">
+      <p>VARA Assistant — Sole Proprietor<br />
+      Highland County, Ohio<br />
+      United States</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 VARA Assistant · Sole Proprietor · All rights reserved</p>
+    <p style="margin-top:8px;">SMS/MMS services operated in compliance with TCPA and A2P 10DLC regulations.</p>
+  </footer>
+
+</div>
+</body>
+</html>
